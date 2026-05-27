@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 分子结构查看器 & 对接模拟器</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="canvas-container"></div>
+
+    <div id="ui-panel">
+      <h2>3D 分子结构查看器</h2>
+
+      <div class="section">
+        <h3>分子加载</h3>
+        <div class="load-group">
+          <label>
+            <span>分子 A</span>
+            <input type="file" id="file-input-a" accept=".pdb" />
+          </label>
+          <label>
+            <span>分子 B</span>
+            <input type="file" id="file-input-b" accept=".pdb" />
+          </label>
+        </div>
+        <div class="demo-group">
+          <button id="demo-btn">加载示例 (乙醇 & 苯)</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>渲染设置</h3>
+        <div class="control-row">
+          <label>原子缩放</label>
+          <input type="range" id="atom-scale" min="0.2" max="3" step="0.1" value="1" />
+          <span id="atom-scale-val">1.0</span>
+        </div>
+        <div class="control-row">
+          <label>键半径</label>
+          <input type="range" id="bond-radius" min="0.02" max="0.3" step="0.01" value="0.08" />
+          <span id="bond-radius-val">0.08</span>
+        </div>
+        <div class="control-row">
+          <label>显示方式</label>
+          <select id="render-mode">
+            <option value="ball-stick">球棍模型</option>
+            <option value="space-fill">空间填充</option>
+            <option value="wire">线框</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>对接测量</h3>
+        <div class="info-box">
+          <div class="info-row">
+            <span>最近原子距离:</span>
+            <span id="distance-value" class="highlight">-- Å</span>
+          </div>
+          <div class="info-row">
+            <span>原子 A:</span>
+            <span id="atom-a-info">--</span>
+          </div>
+          <div class="info-row">
+            <span>原子 B:</span>
+            <span id="atom-b-info">--</span>
+          </div>
+        </div>
+        <div class="hint">
+          <p>提示：按住鼠标左键拖拽场景旋转，滚轮缩放，右键平移。</p>
+          <p>点击分子选中后按住 <kbd>Shift</kbd> + 拖拽可移动单个分子。</p>
+          <p>按 <kbd>A</kbd> 选中分子 A，按 <kbd>B</kbd> 选中分子 B，按 <kbd>C</kbd> 取消选择。</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>表面显示</h3>
+        <div class="control-row">
+          <label>显示表面</label>
+          <input type="checkbox" id="show-surface" />
+        </div>
+        <div class="control-row">
+          <label>显示原子</label>
+          <input type="checkbox" id="show-atoms" checked />
+        </div>
+        <div class="control-row">
+          <label>显示键</label>
+          <input type="checkbox" id="show-bonds" checked />
+        </div>
+        <div class="control-row">
+          <label>表面分辨率</label>
+          <select id="surface-resolution">
+            <option value="32">低 (32)</option>
+            <option value="48" selected>中 (48)</option>
+            <option value="64">高 (64)</option>
+            <option value="96">很高 (96)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label>探针半径</label>
+          <input type="range" id="probe-radius" min="1.0" max="2.0" step="0.1" value="1.4" />
+          <span id="probe-radius-val">1.4</span>
+        </div>
+        <div class="control-row">
+          <label>表面透明度</label>
+          <input type="range" id="surface-opacity" min="0.1" max="1.0" step="0.05" value="0.6" />
+          <span id="surface-opacity-val">0.6</span>
+        </div>
+        <div class="control-row">
+          <label>静电势着色</label>
+          <input type="checkbox" id="potential-color" />
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>导出</h3>
+        <div class="button-group">
+          <button id="screenshot-btn">📷 导出 PNG 截图</button>
+          <button id="screenshot-hd-btn">💾 导出高清 PNG (2x)</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>状态</h3>
+        <div id="status-bar" class="status-bar">就绪</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
